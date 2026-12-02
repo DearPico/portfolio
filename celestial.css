@@ -33,3 +33,7 @@ body[data-world]{background:radial-gradient(ellipse at 75% 15%,var(--world-glow)
 .intro-reveal .sky-map .constellation:nth-child(3){animation-delay:1.15s}
 .intro-reveal .sky-map .constellation:nth-child(4){animation-delay:1.3s}
 .intro-reveal header,.intro-reveal footer,.intro-reveal .sky-hint,.intro-reveal .sky-actions,.intro-reveal .sky-tools,.intro-reveal .sound-toggle{animation:skyTitleIn .65s 1.65s both}
+
+/* Small-screen usability */
+@media(max-width:600px){.navbar{flex-wrap:wrap;gap:.6rem}.navbar nav{display:flex;flex-wrap:wrap;gap:.5rem;max-width:100%}.sky-map,.sky-projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.sky-map .constellation{min-width:0}.sky-actions,.actions{flex-wrap:wrap}.project-hero,.featured-project,.split{grid-template-columns:minmax(0,1fr)}.section img{max-width:100%;height:auto}.atlas-projects{flex-wrap:wrap}.solar-system .planet{font-size:.7rem}.sky-home h1{font-size:clamp(2rem,9vw,4rem)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
