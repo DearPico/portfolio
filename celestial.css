@@ -19,3 +19,17 @@ body[data-world]{background:radial-gradient(ellipse at 75% 15%,var(--world-glow)
 
 /* Sequential intro: text leaves completely before the portfolio appears. */
 .sky-intro .intro-message{animation:introAppear 1.4s both}.sky-intro.departing .intro-message,.sky-intro.departing .intro-skip{animation:introDepart .65s ease-in both;pointer-events:none}.intro-running:not(:has(.awakening)) header,.intro-running:not(:has(.awakening)) main,.intro-running:not(:has(.awakening)) footer{visibility:hidden!important;opacity:0!important;animation:none!important}.sky-intro.awakening .intro-message,.sky-intro.awakening .intro-skip{visibility:hidden!important;opacity:0!important;animation:none!important}@keyframes introDepart{from{opacity:1;transform:translateY(0);filter:blur(0)}to{opacity:0;transform:translateY(-12px);filter:blur(5px)}}
+
+/* Sequential introduction: no overlapping text or navigation. */
+.intro-running header,.intro-running main,.intro-running footer,.intro-running .sound-toggle,.intro-running .to-top{visibility:hidden!important;opacity:0!important;animation:none!important}
+.sky-intro .intro-message{animation:skyTitleIn 1.4s .65s both}
+.sky-intro.intro-leaving .intro-message{animation:skyTitleOut 1s ease-in-out both}
+.sky-intro.intro-leaving .intro-skip{opacity:0;transition:opacity .5s}
+@keyframes skyTitleIn{from{opacity:0;filter:blur(8px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@keyframes skyTitleOut{from{opacity:1;filter:blur(0);transform:translateY(0)}to{opacity:0;filter:blur(8px);transform:translateY(-8px)}}
+.intro-reveal .sky-home>h1,.intro-reveal .sky-home>.eyebrow,.intro-reveal .sky-home>.subtitle{animation:skyTitleIn .85s both}
+.intro-reveal .sky-map .constellation{animation:skyTitleIn .75s both;animation-delay:.85s}
+.intro-reveal .sky-map .constellation:nth-child(2){animation-delay:1s}
+.intro-reveal .sky-map .constellation:nth-child(3){animation-delay:1.15s}
+.intro-reveal .sky-map .constellation:nth-child(4){animation-delay:1.3s}
+.intro-reveal header,.intro-reveal footer,.intro-reveal .sky-hint,.intro-reveal .sky-actions,.intro-reveal .sky-tools,.intro-reveal .sound-toggle{animation:skyTitleIn .65s 1.65s both}
