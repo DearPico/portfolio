@@ -19,22 +19,22 @@
   </div>
 
   <div class="why-grid">
-    <article class="why-card reveal">
+    <article class="why-card reveal" tabindex="0" role="button" aria-pressed="false">
       <div class="why-front"><span>🎮</span><h3>Game Design</h3></div>
       <div class="why-back"><p>J’aime créer des mécaniques qui ont une intention claire et qui produisent une émotion chez le joueur.</p></div>
     </article>
 
-    <article class="why-card reveal">
+    <article class="why-card reveal" tabindex="0" role="button" aria-pressed="false">
       <div class="why-front"><span>📖</span><h3>Narrative Design</h3></div>
       <div class="why-back"><p>Je construis des univers, des dialogues et des indices qui accompagnent naturellement la progression du joueur.</p></div>
     </article>
 
-    <article class="why-card reveal">
+    <article class="why-card reveal" tabindex="0" role="button" aria-pressed="false">
       <div class="why-front"><span>📝</span><h3>Documentation</h3></div>
       <div class="why-back"><p>Une bonne idée doit pouvoir être comprise par toute une équipe. C’est pour ça que j’accorde beaucoup d’importance aux GDD, GDO et documents clairs.</p></div>
     </article>
 
-    <article class="why-card reveal">
+    <article class="why-card reveal" tabindex="0" role="button" aria-pressed="false">
       <div class="why-front"><span>⚙️</span><h3>Polyvalence</h3></div>
       <div class="why-back"><p>Selon les besoins du projet, je peux aider en game design, narrative design, VFX, sound design, documentation ou support général.</p></div>
     </article>
@@ -48,4 +48,4 @@
     <div class="stack-item">Unity</div><div class="stack-item">Unreal</div><div class="stack-item">Miro</div>
     <div class="stack-item">Photoshop</div><div class="stack-item">GDD/GDO</div><div class="stack-item">Narration</div>
   </div>
-</section></main><footer class="footer"><span>© Théo Kerfriden</span><span>Game Design • Portfolio</span></footer><button class="to-top" aria-label="Remonter en haut">↑</button><script src="celestial.js"></script></body></html>
+</section></main><footer class="footer"><span>© Théo Kerfriden</span><span>Game Design • Portfolio</span></footer><button class="to-top" aria-label="Remonter en haut">↑</button><script src="celestial.js"></script><script>document.querySelectorAll('.why-card').forEach(card=>{const toggle=()=>{const flipped=card.classList.toggle('is-flipped');card.setAttribute('aria-pressed',String(flipped));};card.addEventListener('click',()=>{if(!matchMedia('(hover:hover) and (pointer:fine)').matches)toggle();});card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle();}});});</script></body></html>
