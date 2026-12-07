@@ -37,3 +37,13 @@ body[data-world]{background:radial-gradient(ellipse at 75% 15%,var(--world-glow)
 /* Small-screen usability */
 @media(max-width:600px){.navbar{flex-wrap:wrap;gap:.6rem}.navbar nav{display:flex;flex-wrap:wrap;gap:.5rem;max-width:100%}.sky-map,.sky-projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}.sky-map .constellation{min-width:0}.sky-actions,.actions{flex-wrap:wrap}.project-hero,.featured-project,.split{grid-template-columns:minmax(0,1fr)}.section img{max-width:100%;height:auto}.atlas-projects{flex-wrap:wrap}.solar-system .planet{font-size:.7rem}.sky-home h1{font-size:clamp(2rem,9vw,4rem)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Restore interactive skill cards */
+.why-card{min-height:280px;position:relative;perspective:1000px;cursor:pointer;transform-style:preserve-3d}
+.why-card .why-front,.why-card .why-back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .65s cubic-bezier(.16,1,.3,1);opacity:1;visibility:visible}
+.why-card .why-front,.why-card:hover .why-front{transform:rotateY(0deg)}
+.why-card .why-back,.why-card:hover .why-back{transform:rotateY(180deg)}
+@media (hover:hover) and (pointer:fine){.why-card:hover .why-front{transform:rotateY(-180deg)}.why-card:hover .why-back{transform:rotateY(0deg)}}
+.why-card.is-flipped .why-front{transform:rotateY(-180deg)}.why-card.is-flipped .why-back{transform:rotateY(0deg)}
+.why-card:focus-visible{outline:2px solid #7992c6;outline-offset:5px;border-radius:26px}
+@media(prefers-reduced-motion:reduce){.why-card .why-front,.why-card .why-back{transition:none}}
