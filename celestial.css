@@ -47,3 +47,17 @@ body[data-world]{background:radial-gradient(ellipse at 75% 15%,var(--world-glow)
 .why-card.is-flipped .why-front{transform:rotateY(-180deg)}.why-card.is-flipped .why-back{transform:rotateY(0deg)}
 .why-card:focus-visible{outline:2px solid #7992c6;outline-offset:5px;border-radius:26px}
 @media(prefers-reduced-motion:reduce){.why-card .why-front,.why-card .why-back{transition:none}}
+
+/* Accessible FR / EN selector — matches the celestial navigation. */
+.navbar .language-switch{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;border:1px solid var(--line);border-radius:999px;padding:3px;background:#10182b80}
+.navbar .language-switch button{appearance:none;min-width:36px;min-height:34px;border:0;border-radius:999px;padding:5px 8px;background:transparent;color:var(--muted);font:600 13px/1 system-ui,sans-serif;cursor:pointer}
+.navbar .language-switch button:hover{color:var(--text)}
+.navbar .language-switch button[aria-pressed="true"]{color:#080d1c;background:var(--accent2)}
+.navbar .language-switch button:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+.navbar nav{margin-left:auto}
+@media(max-width:1100px){
+  .navbar{display:grid;grid-template-columns:minmax(0,1fr) auto;position:relative}
+  .navbar .brand{grid-column:1;grid-row:1;min-width:0}
+  .navbar .language-switch{grid-column:2;grid-row:1;justify-self:end}
+  .navbar nav{grid-column:1/-1;grid-row:2;margin-left:0;justify-content:center;max-width:100%}
+}
